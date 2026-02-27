@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SheBalance - Smart Period Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ffe6f0, #fce4ff);
+    margin:0;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.1);
+}
+
+h1{
+    color:#ff4f81;
+}
+
+input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:10px 20px;
+    background:#ff4f81;
+    border:none;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e6005c;
+}
+
+.result{
+    margin-top:20px;
+    padding:15px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.phase-box{
+    margin-top:15px;
+    padding:15px;
+    border-radius:10px;
+    color:white;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🌸 Smart Period Tracker</h1>
+
+    <label>Last Period Start Date</label><br>
+    <input type="date" id="lastDate"><br>
+
+    <label>Cycle Length (days)</label><br>
+    <input type="number" id="cycleLength" value="28"><br>
+
+    <label>Period Length (days)</label><br>
+    <input type="number" id="periodLength" value="5"><br>
+
+    <button onclick="calculate()">Track My Cycle</button>
+
+    <div class="result" id="output"></div>
+    <div class="phase-box" id="phaseBox"></div>
+</div>
+
+<script>
+function calculate(){
+
+    let lastDate = new Date(document.getElementById("lastDate").value);
+    let cycleLength = parseInt(document.getElementById("cycleLength").value);
+    let periodLength = parseInt(document.getElementById("periodLength").value);
+
+    if(!lastDate){
+        alert("Please select a valid date");
+        return;
+    }
+
+    let today = new Date();
+
+    let diffTime = today - lastDate;
+    let diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+    let dayInCycle = diffDays % cycleLength;
+
+    let phase = "";
+    let color = "";
+
+    if(dayInCycle < periodLength){
+        phase = "Menstrual Phase 🩸";
+        color = "#ff4f81";
+    }
+    else if(dayInCycle < cycleLength / 2){
+        phase = "Follicular Phase 🌸";
+        color = "#ff85a2";
+    }
+    else if(dayInCycle >= cycleLength/2 && dayInCycle <= (cycleLength/2)+2){
+        phase = "Ovulation Phase 🌼 (Fertile Window)";
+        color = "#ffb347";
+    }
+    else{
+        phase = "Luteal Phase 🌙";
+        color = "#c77dff";
+    }
+
+    // Next Period Date
+    let nextPeriod = new Date(lastDate);
+    nextPeriod.setDate(lastDate.getDate() + cycleLength);
+
+    // Ovulation Date
+    let ovulationDate = new Date(lastDate);
+    ovulationDate.setDate(lastDate.getDate() + (cycleLength/2));
+
+    document.getElementById("output").innerHTML =
+        "📅 Day in Cycle: " + dayInCycle +
+        "<br>🗓 Next Period: " + nextPeriod.toDateString() +
+        "<br>🌼 Ovulation Date: " + ovulationDate.toDateString();
+
+    let box = document.getElementById("phaseBox");
+    box.innerHTML = "Current Phase: " + phase;
+    box.style.background = color;
+}
+</script>
+
+</body>
+</html>

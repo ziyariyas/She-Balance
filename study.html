@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SheBalance - Smart Study Planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right,#ffe6f0,#fce4ff);
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#ff4f81;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:12px;
+    background:#ff4f81;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    width:100%;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#e6005c;
+}
+
+.plan-box{
+    background:#fff0f6;
+    margin-top:20px;
+    padding:15px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📚 Smart Personalized Study Planner</h1>
+
+<label>Your Difficult Subject:</label>
+<input type="text" id="hardSub" placeholder="Example: Mathematics">
+
+<label>Your Easy Subject:</label>
+<input type="text" id="easySub" placeholder="Example: English">
+
+<label>Other Subject:</label>
+<input type="text" id="otherSub" placeholder="Example: Physics">
+
+<label>Daily Study Hours Available:</label>
+<input type="number" id="hours" placeholder="Example: 5">
+
+<label>Your Energy Level Today:</label>
+<select id="energy">
+    <option value="high">High ⚡</option>
+    <option value="medium">Medium 🌸</option>
+    <option value="low">Low 😴</option>
+</select>
+
+<label>Exam Date:</label>
+<input type="date" id="examDate">
+
+<button onclick="generatePlan()">Generate My Smart Plan</button>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+function generatePlan(){
+
+    let hard = document.getElementById("hardSub").value;
+    let easy = document.getElementById("easySub").value;
+    let other = document.getElementById("otherSub").value;
+    let hours = parseInt(document.getElementById("hours").value);
+    let energy = document.getElementById("energy").value;
+    let examDate = new Date(document.getElementById("examDate").value);
+
+    if(!hard || !easy || !other || !hours){
+        alert("Please fill all fields");
+        return;
+    }
+
+    let today = new Date();
+    let daysLeft = Math.ceil((examDate - today)/(1000*60*60*24));
+
+    let hardTime, easyTime, otherTime;
+
+    if(energy === "high"){
+        hardTime = Math.ceil(hours * 0.5);
+        otherTime = Math.ceil(hours * 0.3);
+        easyTime = hours - hardTime - otherTime;
+    }
+    else if(energy === "medium"){
+        hardTime = Math.ceil(hours * 0.4);
+        otherTime = Math.ceil(hours * 0.3);
+        easyTime = hours - hardTime - otherTime;
+    }
+    else{
+        hardTime = Math.ceil(hours * 0.3);
+        otherTime = Math.ceil(hours * 0.3);
+        easyTime = hours - hardTime - otherTime;
+    }
+
+    let planHTML = `
+    <div class="plan-box">
+    <h3>📅 Days Left: ${daysLeft}</h3>
+    <p>🔥 ${hard} → ${hardTime} hrs</p>
+    <p>📘 ${other} → ${otherTime} hrs</p>
+    <p>🌿 ${easy} → ${easyTime} hrs</p>
+    <hr>
+    <p><strong>Strategy:</strong></p>
+    <p>Start with ${hard} when energy is fresh.</p>
+    <p>Revise ${other} in mid-session.</p>
+    <p>End with ${easy} for confidence boost.</p>
+    </div>
+    `;
+
+    document.getElementById("output").innerHTML = planHTML;
+
+    // Save user profile
+    let profile = {
+        hard, easy, other, hours, energy, examDate
+    };
+    localStorage.setItem("studyProfile", JSON.stringify(profile));
+}
+
+</script>
+
+</body>
+</html>

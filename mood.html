@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SheBalance - Smart Mood Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ffe6f0, #fce4ff);
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#ff4f81;
+}
+
+.mood-options{
+    display:flex;
+    justify-content:space-between;
+    margin:20px 0;
+}
+
+.mood-btn{
+    font-size:28px;
+    cursor:pointer;
+    padding:10px;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.mood-btn:hover{
+    background:#ffe6f0;
+}
+
+.selected{
+    background:#ff4f81;
+    color:white;
+}
+
+textarea{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    margin-top:10px;
+}
+
+input[type="range"]{
+    width:100%;
+}
+
+button{
+    margin-top:15px;
+    padding:10px;
+    width:100%;
+    background:#ff4f81;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#e6005c;
+}
+
+.entry{
+    background:#fff0f6;
+    padding:15px;
+    margin-top:15px;
+    border-radius:10px;
+    position:relative;
+}
+
+.delete{
+    position:absolute;
+    right:10px;
+    top:10px;
+    cursor:pointer;
+    color:red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>😊 Smart Mood Tracker</h1>
+
+<p>Select your mood:</p>
+
+<div class="mood-options">
+    <div class="mood-btn" onclick="selectMood(this)">😊</div>
+    <div class="mood-btn" onclick="selectMood(this)">😢</div>
+    <div class="mood-btn" onclick="selectMood(this)">😡</div>
+    <div class="mood-btn" onclick="selectMood(this)">😴</div>
+    <div class="mood-btn" onclick="selectMood(this)">🤩</div>
+</div>
+
+<p>Intensity Level:</p>
+<input type="range" min="1" max="10" value="5" id="intensity">
+<p id="intensityValue">5 / 10</p>
+
+<p>Add a note:</p>
+<textarea id="note" rows="3" placeholder="What made you feel this way?"></textarea>
+
+<button onclick="saveMood()">Save Mood</button>
+
+<h3 style="margin-top:30px;">📅 Mood History</h3>
+<div id="history"></div>
+
+</div>
+
+<script>
+
+let selectedMood = "";
+let intensitySlider = document.getElementById("intensity");
+let intensityValue = document.getElementById("intensityValue");
+
+intensitySlider.oninput = function(){
+    intensityValue.innerHTML = this.value + " / 10";
+}
+
+function selectMood(element){
+    document.querySelectorAll(".mood-btn").forEach(btn=>{
+        btn.classList.remove("selected");
+    });
+    element.classList.add("selected");
+    selectedMood = element.innerHTML;
+}
+
+function saveMood(){
+
+    if(selectedMood === ""){
+        alert("Please select a mood!");
+        return;
+    }
+
+    let moodData = {
+        mood: selectedMood,
+        intensity: intensitySlider.value,
+        note: document.getElementById("note").value,
+        date: new Date().toLocaleString()
+    };
+
+    let moods = JSON.parse(localStorage.getItem("moodList")) || [];
+    moods.push(moodData);
+    localStorage.setItem("moodList", JSON.stringify(moods));
+
+    displayMoods();
+    document.getElementById("note").value = "";
+    document.querySelectorAll(".mood-btn").forEach(btn=>{
+        btn.classList.remove("selected");
+    });
+    selectedMood = "";
+}
+
+function displayMoods(){
+    let history = document.getElementById("history");
+    history.innerHTML = "";
+
+    let moods = JSON.parse(localStorage.getItem("moodList")) || [];
+
+    moods.reverse().forEach((mood,index)=>{
+        history.innerHTML += `
+            <div class="entry">
+                <span class="delete" onclick="deleteMood(${moods.length - 1 - index})">❌</span>
+                <strong>${mood.mood}</strong> 
+                (Intensity: ${mood.intensity}/10)
+                <br>
+                ${mood.note}
+                <br>
+                <small>${mood.date}</small>
+            </div>
+        `;
+    });
+}
+
+function deleteMood(index){
+    let moods = JSON.parse(localStorage.getItem("moodList")) || [];
+    moods.splice(index,1);
+    localStorage.setItem("moodList", JSON.stringify(moods));
+    displayMoods();
+}
+
+displayMoods();
+
+</script>
+
+</body>
+</html>

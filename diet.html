@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SheBalance - Smart Diet Planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right,#ffe6f0,#fce4ff);
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:750px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#ff4f81;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:12px;
+    background:#ff4f81;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    width:100%;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#e6005c;
+}
+
+.plan-box{
+    background:#fff0f6;
+    margin-top:20px;
+    padding:20px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🥗 Smart Personalized Diet Planner</h1>
+
+<label>Food Preference:</label>
+<select id="foodType">
+    <option value="veg">Vegetarian</option>
+    <option value="nonveg">Non-Vegetarian</option>
+</select>
+
+<label>Foods You Like (comma separated):</label>
+<input type="text" id="likes" placeholder="Eggs, Banana, Rice">
+
+<label>Foods You Dislike:</label>
+<input type="text" id="dislikes" placeholder="Bitter gourd">
+
+<label>Health Condition:</label>
+<select id="health">
+    <option value="none">None</option>
+    <option value="pcos">PCOS</option>
+    <option value="anemia">Anemia</option>
+    <option value="diabetes">Diabetes</option>
+</select>
+
+<label>Current Menstrual Phase:</label>
+<select id="phase">
+    <option value="menstrual">Menstrual</option>
+    <option value="follicular">Follicular</option>
+    <option value="ovulation">Ovulation</option>
+    <option value="luteal">Luteal</option>
+</select>
+
+<label>Energy Level:</label>
+<select id="energy">
+    <option value="high">High</option>
+    <option value="medium">Medium</option>
+    <option value="low">Low</option>
+</select>
+
+<button onclick="generateDiet()">Generate My Diet Plan</button>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+function generateDiet(){
+
+    let type = document.getElementById("foodType").value;
+    let likes = document.getElementById("likes").value.toLowerCase();
+    let dislikes = document.getElementById("dislikes").value.toLowerCase();
+    let health = document.getElementById("health").value;
+    let phase = document.getElementById("phase").value;
+    let energy = document.getElementById("energy").value;
+
+    let breakfast, lunch, dinner, snacks, specialTip="";
+
+    // Base diet
+    if(type === "veg"){
+        breakfast = "Oats with fruits & nuts";
+        lunch = "Brown rice + Dal + Vegetables";
+        dinner = "Chapati + Paneer / Veg curry";
+        snacks = "Nuts / Fruit bowl";
+    }else{
+        breakfast = "Eggs + Whole wheat toast";
+        lunch = "Rice + Chicken/Fish + Veggies";
+        dinner = "Chapati + Grilled chicken / Egg curry";
+        snacks = "Boiled eggs / Yogurt";
+    }
+
+    // Health adjustments
+    if(health === "pcos"){
+        specialTip += "Reduce sugar & refined carbs. Include high-fiber foods. ";
+    }
+    if(health === "anemia"){
+        specialTip += "Include iron-rich foods like spinach, dates, red meat, jaggery. ";
+    }
+    if(health === "diabetes"){
+        specialTip += "Avoid sugar, prefer low-GI foods. ";
+    }
+
+    // Phase adjustments
+    if(phase === "menstrual"){
+        specialTip += "Increase iron & warm foods. Stay hydrated. ";
+    }
+    if(phase === "ovulation"){
+        specialTip += "Add protein & antioxidants. ";
+    }
+    if(phase === "luteal"){
+        specialTip += "Magnesium-rich foods like banana & dark chocolate help. ";
+    }
+
+    // Energy adjustments
+    if(energy === "low"){
+        snacks += " + Dark chocolate or smoothie";
+    }
+
+    // Remove disliked items
+    if(dislikes.includes("egg")){
+        breakfast = breakfast.replace("Eggs + ","");
+        snacks = snacks.replace("Boiled eggs / ","");
+    }
+
+    let planHTML = `
+    <div class="plan-box">
+    <h3>🌸 Your Personalized Diet Plan</h3>
+    <p><strong>Breakfast:</strong> ${breakfast}</p>
+    <p><strong>Lunch:</strong> ${lunch}</p>
+    <p><strong>Snacks:</strong> ${snacks}</p>
+    <p><strong>Dinner:</strong> ${dinner}</p>
+    <hr>
+    <p><strong>Health & Phase Tips:</strong> ${specialTip}</p>
+    </div>
+    `;
+
+    document.getElementById("output").innerHTML = planHTML;
+
+    // Save profile
+    let profile = {type, likes, dislikes, health, phase, energy};
+    localStorage.setItem("dietProfile", JSON.stringify(profile));
+}
+
+</script>
+
+</body>
+</html>

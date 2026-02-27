@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SheBalance</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ffe6f0, #fce4ff);
+}
+
+/* NAVBAR */
+.navbar{
+    background:#ff4f81;
+    padding:15px;
+    text-align:center;
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* HERO SECTION */
+.hero{
+    text-align:center;
+    padding:60px 20px 30px 20px;
+}
+
+.hero h1{
+    font-size:40px;
+    margin-bottom:10px;
+    color:#d63384;
+}
+
+.hero p{
+    font-size:18px;
+    color:#555;
+}
+
+/* CARD SECTION */
+.container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+    padding:40px 20px 80px 20px;
+}
+
+.card{
+    background:white;
+    width:250px;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.1);
+    text-align:center;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:#ff4f81;
+}
+
+.card p{
+    font-size:14px;
+    color:#555;
+}
+
+.card button{
+    margin-top:15px;
+    padding:8px 15px;
+    border:none;
+    background:#ff4f81;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.card button:hover{
+    background:#e6005c;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    padding:20px;
+    background:#ffd6e7;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    🌸 SheBalance
+</div>
+
+<div class="hero">
+    <h1>Balance Your Mind. Body. Goals.</h1>
+    <p>Smart tracking for periods, mood, study, and nutrition — all in one place.</p>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <h3>🌸 Period Tracker</h3>
+        <p>Track cycles and predict upcoming phases.</p>
+        <button onclick="goTo('period.html')">Open</button>
+    </div>
+
+    <div class="card">
+        <h3>😊 Mood Tracker</h3>
+        <p>Understand mood swings and emotional patterns.</p>
+        <button onclick="goTo('mood.html')">Open</button>
+    </div>
+
+    <div class="card">
+        <h3>📚 Study Plan</h3>
+        <p>Get study plans based on your cycle & energy level.</p>
+        <button onclick="goTo('study.html')">Open</button>
+    </div>
+
+    <div class="card">
+        <h3>🥗 Diet Plan</h3>
+        <p>Personalized nutrition suggestions for each phase.</p>
+        <button onclick="goTo('diet.html')">Open</button>
+    </div>
+
+</div>
+
+<div class="footer">
+    Built for Hackathon 2026 💖 | SheBalance
+</div>
+
+<script>
+function goTo(page){
+    window.location.href = page;
+}
+</script>
+
+</body>
+</html>
