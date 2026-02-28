@@ -1,4 +1,4 @@
-<script>
+
 
 document.addEventListener("DOMContentLoaded", function(){
     loadSavedData();
@@ -20,4 +20,3 @@ function showResult(html){
     `;
 }
 
-</script>
